@@ -1,0 +1,1046 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080808;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #d71919;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #e31b1b;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid #a71919;
+    color: white;
+    padding: 12px 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 650px;
+    height: 85vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    overflow: hidden;
+
+    background:
+        linear-gradient(90deg, #080808 0%, #080808bb 50%, #08080855 100%),
+        url("https://images.unsplash.com/photo-1511497584788-876760111969?w=1600")
+        center/cover no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.tagline {
+    color: #e02020;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+h1 span {
+    color: #c91c1c;
+}
+
+.description {
+    color: #bbb;
+    line-height: 1.8;
+    margin: 30px 0;
+    max-width: 450px;
+}
+
+.play-btn {
+    background: #b71919;
+    border: none;
+    color: white;
+    padding: 18px 35px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.play-btn:hover {
+    background: #e02020;
+    transform: translateY(-3px);
+}
+
+.release {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+.about, .features {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.about h2, .features h2 {
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.about > p:last-child {
+    color: #999;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: auto;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.feature {
+    padding: 40px 25px;
+    background: #151515;
+    border: 1px solid #292929;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    border-color: #bd1b1b;
+    transform: translateY(-5px);
+}
+
+.feature h3 {
+    color: #df2929;
+    margin-bottom: 15px;
+}
+
+.feature p {
+    color: #999;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 30px 10%;
+    background: #050505;
+    display: flex;
+    justify-content: space-between;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero {
+        padding: 0 7%;
+        min-height: 600px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* =================================
+   NOX GAMES - NEW CINEMATIC DESIGN
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #080808 !important;
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+header {
+    background: rgba(5, 5, 5, 0.97) !important;
+    border-bottom: 1px solid #252525;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 30px !important;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.logo span {
+    color: #e21b23 !important;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    color: #ddd !important;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ed2028 !important;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    background-size: cover !important;
+    background-position: center !important;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 100px) !important;
+    line-height: 0.98;
+    font-weight: 900;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+    max-width: 850px;
+}
+
+.hero p {
+    color: #ccc;
+    font-size: 17px;
+    max-width: 500px;
+}
+
+.hero button,
+.hero .btn,
+.hero a {
+    transition: 0.3s;
+}
+
+.hero button,
+.hero .btn {
+    background: #d71920 !important;
+    color: white !important;
+    border: 1px solid #d71920 !important;
+    padding: 16px 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.hero button:hover,
+.hero .btn:hover {
+    background: transparent !important;
+    color: #ed2028 !important;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 65px 8%;
+}
+
+section h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    padding-top: 65px !important;
+    padding-bottom: 30px !important;
+    text-align: center;
+}
+
+.welcome p {
+    color: #aaa;
+    max-width: 700px;
+    margin: 15px auto;
+}
+
+/* FEATURE SECTION */
+
+.features {
+    padding-top: 30px !important;
+    padding-bottom: 80px !important;
+    text-align: center;
+}
+
+.cards,
+.feature-cards,
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.card,
+.feature-card {
+    background: linear-gradient(145deg, #191919, #0c0c0c);
+    border: 1px solid #292929;
+    padding: 35px 25px;
+    transition: 0.3s;
+}
+
+.card:hover,
+.feature-card:hover {
+    border-color: #e21b23;
+    transform: translateY(-7px);
+}
+
+.card h3,
+.feature-card h3 {
+    color: #ed2028;
+    font-size: 21px;
+    text-transform: uppercase;
+}
+
+.card p,
+.feature-card p {
+    color: #aaa;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050505 !important;
+    border-top: 1px solid #292929;
+    color: #888;
+    padding: 30px 8%;
+    text-align: center;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .hero {
+        min-height: 70vh;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 48px !important;
+    }
+
+    .cards,
+    .feature-cards,
+    .features-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 45px 7%;
+    }
+}
+
+/* ===== NOX GAMES DESIGN FIX ===== */
+
+/* Welcome section */
+.about {
+    padding: 55px 8% 25px !important;
+    text-align: center;
+    background: #080808;
+}
+
+.about h2 {
+    color: #ffffff;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.about p {
+    color: #aaa;
+    max-width: 700px;
+    margin: 15px auto;
+    line-height: 1.8;
+}
+
+/* Features section */
+.features {
+    padding: 25px 8% 80px !important;
+    background: #080808;
+    text-align: center;
+}
+
+.features h2 {
+    color: white;
+    font-size: 38px;
+    margin-bottom: 35px;
+}
+
+/* Feature cards layout */
+.feature-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* Individual cards */
+.feature {
+    background: linear-gradient(145deg, #1b1b1b, #0b0b0b);
+    border: 1px solid #333;
+    padding: 35px 25px;
+    transition: all 0.3s ease;
+}
+
+.feature:hover {
+    border-color: #e21b23;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(226, 27, 35, 0.12);
+}
+
+.feature h3 {
+    color: #ed2028;
+    font-size: 22px;
+}
+
+.feature p {
+    color: #aaa;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about h2,
+    .features h2 {
+        font-size: 28px;
+    }
+}
+
+/* ===== NOX GAMES CINEMATIC HERO ===== */
+
+.hero {
+    min-height: 88vh !important;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 80px 9% !important;
+    background-position: center !important;
+    background-size: cover !important;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 8vw, 100px) !important;
+    line-height: 0.95 !important;
+    letter-spacing: -3px;
+    font-weight: 900;
+    text-shadow: 0 5px 25px rgba(0,0,0,0.7);
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 18px;
+    max-width: 520px;
+}
+
+.hero .tagline {
+    color: #ed2028;
+    letter-spacing: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero .release {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+.dark-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.95),
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.15)
+    ) !important;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero-content button {
+    background: #d71920;
+    color: white;
+    border: 1px solid #d71920;
+    padding: 17px 35px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.hero-content button:hover {
+    background: transparent;
+    color: white;
+    box-shadow: 0 0 20px rgba(215,25,32,0.4);
+}
+
+/* HERO TAGLINE POLISH */
+
+.hero .tagline {
+    font-size: 13px !important;
+    letter-spacing: 3px !important;
+    line-height: 1.6;
+    max-width: 100%;
+}
+
+.hero .release {
+    font-size: 11px !important;
+    letter-spacing: 2px !important;
+}
+
+@media (min-width: 769px) {
+    .hero .tagline {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero .tagline {
+        white-space: normal;
+    }
+}
+
+/* ===== NOX GAMES - GAME WORLD ===== */
+
+.game-world {
+    background: #0b0b0b;
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.world-tagline {
+    color: #e21b23;
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.game-world h2 {
+    color: white;
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 10px 0;
+}
+
+.world-description {
+    color: #aaa;
+    max-width: 650px;
+    margin: 15px auto 45px;
+}
+
+.world-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.world-card {
+    min-height: 260px;
+    padding: 30px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: left;
+    border: 1px solid #393939;
+    background:
+        linear-gradient(0deg, #050505 5%, transparent 100%),
+        linear-gradient(135deg, #292929, #101010);
+    transition: 0.3s ease;
+}
+
+.world-card:hover {
+    transform: translateY(-8px);
+    border-color: #e21b23;
+    box-shadow: 0 12px 30px #e21b2320;
+}
+
+.world-card span {
+    color: #ed2028;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.world-card h3 {
+    color: white;
+    font-size: 25px;
+    margin: 12px 0 5px;
+}
+
+.world-card p {
+    color: #aaa;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .world-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-world {
+        padding: 60px 7%;
+    }
+}
+
+/* ===== NOX GAMES - DARK WORLD CARD BACKGROUNDS ===== */
+
+.world-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    background-size: cover;
+    background-position: center;
+    isolation: isolate;
+}
+
+/* Dark cinematic overlays */
+.world-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transition: transform 0.5s ease;
+}
+
+.world-card:hover::before {
+    transform: scale(1.08);
+}
+
+/* Kerala village */
+.world-card.village::before {
+    background:
+        linear-gradient(0deg, #050505 5%, transparent 100%),
+        linear-gradient(135deg, #392c25, #111 75%);
+}
+
+/* Dark forest */
+.world-card.forest::before {
+    background:
+        linear-gradient(0deg, #050505 5%, transparent 100%),
+        linear-gradient(135deg, #183025, #080d0b 75%);
+}
+
+/* The unknown */
+.world-card.unknown::before {
+    background:
+        linear-gradient(0deg, #050505 5%, transparent 100%),
+        linear-gradient(135deg, #29213b, #09080d 75%);
+}
+
+/* ===== NOX GAMES REAL WORLD IMAGES ===== */
+
+.world-card.village::before {
+    background:
+        linear-gradient(to top, #050505 5%, transparent 100%),
+        url("images/village.jpg") center / cover no-repeat;
+}
+
+.world-card.forest::before {
+    background:
+        linear-gradient(to top, #050505 5%, transparent 100%),
+        url("images/forest.jpg") center / cover no-repeat;
+}
+
+.world-card.unknown::before {
+    background:
+        linear-gradient(to top, #050505 5%, transparent 100%),
+        url("images/unknown.jpg") center / cover no-repeat;
+}
+/* ===== NOX GAMES - CINEMATIC CARD EFFECTS ===== */
+
+.world-card {
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.world-card:hover {
+    transform: translateY(-8px);
+    border-color: #e21b23;
+    box-shadow: 0 14px 35px rgba(226, 27, 35, 0.25);
+}
+
+.world-card::before {
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.world-card:hover::before {
+    transform: scale(1.07);
+    filter: brightness(1.12);
+}
+/* ===== NOX GAMES - GAME STORY ===== */
+
+.game-story {
+    background: linear-gradient(180deg, #090909, #160607, #090909);
+    padding: 100px 8%;
+    text-align: center;
+    border-top: 1px solid #291012;
+}
+
+.story-tagline {
+    color: #e21b23;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.game-story h2 {
+    color: white;
+    font-size: clamp(40px, 6vw, 65px);
+    margin: 15px 0 45px;
+    letter-spacing: 3px;
+}
+
+.story-content {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px;
+    background: #111;
+    border: 1px solid #401417;
+    box-shadow: 0 0 35px #e21b2310;
+}
+
+.story-content h3 {
+    color: #e21b23;
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.story-content p {
+    color: #aaa;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    .story-content {
+        padding: 25px;
+    }
+}
+/* ===== NOX GAMES - GAME FEATURES ===== */
+
+.game-features {
+    background: #080808;
+    padding: 90px 8%;
+    text-align: center;
+    border-top: 1px solid #251012;
+}
+
+.features-tagline {
+    color: #e21b23;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.game-features h2 {
+    color: white;
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 15px 0 45px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.game-feature {
+    background: linear-gradient(135deg, #171717, #0c0c0c);
+    border: 1px solid #303030;
+    padding: 35px;
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+.game-feature:hover {
+    transform: translateY(-6px);
+    border-color: #e21b23;
+    box-shadow: 0 10px 30px #e21b2318;
+}
+
+.game-feature span {
+    color: #e21b23;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.game-feature h3 {
+    color: white;
+    font-size: 20px;
+    margin: 15px 0 10px;
+}
+
+.game-feature p {
+    color: #999;
+    line-height: 1.7;
+    margin: 0;
+}
+
+@media (max-width: 650px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== NOX GAMES - PLAY GAMES ===== */
+
+.play-games {
+    background: linear-gradient(180deg, #100607, #080808);
+    padding: 100px 8%;
+    text-align: center;
+    border-top: 1px solid #351014;
+}
+
+.games-tagline {
+    color: #e21b23;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.play-games h2 {
+    color: white;
+    font-size: clamp(38px, 5vw, 60px);
+    margin: 15px 0;
+}
+
+.games-description {
+    color: #999;
+    margin-bottom: 45px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.game-card {
+    min-height: 300px;
+    display: flex;
+    align-items: flex-end;
+    text-align: left;
+    padding: 30px;
+    background:
+        linear-gradient(0deg, #050505, transparent),
+        url("images/unknown.jpg") center / cover no-repeat;
+    border: 1px solid #3a2022;
+    transition: 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: #e21b23;
+    box-shadow: 0 12px 35px #e21b2330;
+}
+
+.game-status {
+    color: #e21b23;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.game-card h3 {
+    color: white;
+    font-size: 23px;
+    margin: 15px 0 10px;
+}
+
+.game-card p {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.coming-soon {
+    background: #241012;
+    color: #e21b23;
+    border: 1px solid #e21b23;
+    padding: 12px 22px;
+    font-weight: bold;
+    cursor: not-allowed;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .play-games {
+        padding: 65px 7%;
+    }
+}
+/* ===== NOX GAMES - GAME DETAILS PAGE ===== */
+
+.game-details {
+    min-height: 100vh;
+    background:
+        linear-gradient(90deg, #050505 20%, #050505cc),
+        url("images/unknown.jpg") center / cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10%;
+}
+
+.game-details .games-tagline {
+    color: #e21b23;
+    letter-spacing: 5px;
+}
+
+.game-details h1 {
+    color: white;
+    font-size: clamp(35px, 6vw, 75px);
+    max-width: 850px;
+    margin: 15px 0;
+}
+
+.game-details p:not(.games-tagline) {
+    color: #bbb;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #e21b23;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #a80e15;
+    transform: translateY(-3px);
+}
