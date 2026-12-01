@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Horror Survival | NOX GAMES</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #050505;
+            font-family: Arial, sans-serif;
+        }
+
+        #game {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #instructions {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            color: white;
+            background: #000b;
+            z-index: 2;
+        }
+
+        #instructions button {
+            padding: 15px 30px;
+            background: #b5121b;
+            color: white;
+            border: 0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #game-error {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            padding: 24px;
+            place-content: center;
+            text-align: center;
+            color: white;
+            background: #09090d;
+        }
+
+        #game-error a { color: #f28eaa; }
+    </style>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <div id="game"></div>
+
+    <div id="instructions">
+        <h1>KERALA HORROR SURVIVAL</h1>
+        <p>THE NIGHT IS WATCHING.</p>
+        <button id="start">ENTER THE DARKNESS</button>
+        <p>WASD - MOVE | MOUSE - LOOK</p>
+        <p><a href="game.html" style="color:#f28eaa">GAME DETAILS</a> · <a href="index.html" style="color:#f28eaa">NOX GAMES</a></p>
+    </div>
+
+    <div id="game-error" role="alert"><h1>WebGL is unavailable</h1><p>This browser or device can't run the 3D prototype. Try a recent desktop browser with hardware acceleration enabled.</p><p><a href="game.html">Game details</a> · <a href="index.html">NOX GAMES</a></p></div>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>
