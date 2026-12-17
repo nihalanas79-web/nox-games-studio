@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Enter the worlds of NOX GAMES, an independent studio crafting atmospheric games inspired by Kerala.">
+  <title>NOX GAMES — Worlds after dark</title>
+  <link rel="preload" as="image" href="images/village.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="NOX GAMES home">NOX<span>GAMES</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#games">Games</a><a href="#about">Studio</a>
+    </nav>
+    <a class="header-cta" href="#games">Explore games <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> Independent games · Made in Kerala</p>
+        <p class="hero-kicker">NOX GAMES ORIGINAL</p>
+        <h1 id="hero-title">The night<br>has a <span>story.</span></h1>
+        <p class="hero-copy">Step into a forgotten corner of Kerala. The forest is quiet, the village is waiting, and something stirs beyond the light.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="play.html">Play Kerala Horror Survival <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="game.html">Discover the game <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-meta"><span class="live-dot"></span> BROWSER PROTOTYPE AVAILABLE <span class="meta-divider"></span> HORROR · SURVIVAL</div>
+      </div>
+      <a class="hero-scroll" href="#games"><span></span> Scroll to explore</a>
+      <span class="hero-index" aria-hidden="true">01 / 03</span>
+    </section>
+
+    <section class="library section-wrap" id="games" aria-labelledby="library-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE NOX COLLECTION</p><h2 id="library-title">Worlds worth<br><span>getting lost in.</span></h2></div>
+        <p class="section-intro">Find your next journey. One world is ready to enter; two more are taking shape.</p>
+      </div>
+      <div class="library-tools">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games"><kbd>/</kbd></label>
+        <div class="filter-list" role="group" aria-label="Filter games by category">
+          <button class="filter active" type="button" data-category="all" aria-pressed="true">All <span>03</span></button>
+          <button class="filter" type="button" data-category="horror" aria-pressed="false">Horror</button>
+          <button class="filter" type="button" data-category="action" aria-pressed="false">Action</button>
+          <button class="filter" type="button" data-category="adventure" aria-pressed="false">Adventure</button>
+          <button class="filter" type="button" data-category="survival" aria-pressed="false">Survival</button>
+        </div>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite">Showing 3 games</p>
+      <div class="game-grid" id="gameGrid">
+        <article class="game-card" data-category="horror survival">
+          <a class="card-art art-village" href="game.html" aria-label="Discover Kerala Horror Survival"><span class="card-number">NOX / 001</span><span class="card-art-link">View game <span aria-hidden="true">↗</span></span></a>
+          <div class="card-details"><div><p class="card-category">HORROR <i>·</i> SURVIVAL</p><h3><a href="game.html">Kerala Horror Survival</a></h3></div><span class="status status-ready"><span></span> PLAYABLE PROTOTYPE</span></div>
+          <p class="card-description">A quiet village. A dark forest. Make it through the night.</p>
+          <a class="card-cta" href="play.html">Play now <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="game-card" data-category="adventure">
+          <a class="card-art art-forest" href="forest-unknown.html" aria-label="Discover Forest Unknown"><span class="card-number">NOX / 002</span><span class="card-art-link">View game <span aria-hidden="true">↗</span></span></a>
+          <div class="card-details"><div><p class="card-category">ADVENTURE</p><h3><a href="forest-unknown.html">Forest Unknown</a></h3></div><span class="status">IN DEVELOPMENT</span></div>
+          <p class="card-description">Follow the trail into a wilderness that keeps its own secrets.</p>
+          <a class="card-cta card-cta-muted" href="forest-unknown.html">Game details <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-card" data-category="action">
+          <a class="card-art art-shadow" href="project-shadow.html" aria-label="Discover Project Shadow"><span class="card-number">NOX / 003</span><span class="card-art-link">View game <span aria-hidden="true">↗</span></span></a>
+          <div class="card-details"><div><p class="card-category">ACTION</p><h3><a href="project-shadow.html">Project Shadow</a></h3></div><span class="status">IN DEVELOPMENT</span></div>
+          <p class="card-description">A new mission is taking shape in the dark.</p>
+          <a class="card-cta card-cta-muted" href="project-shadow.html">Game details <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <div class="no-results" id="noResults" hidden><p class="eyebrow">NOTHING IN THE DARK</p><h3>No games found.</h3><p>Try a different title or category.</p><button class="text-button" id="clearFilters" type="button">Clear search and filters <span aria-hidden="true">↗</span></button></div>
+    </section>
+
+    <section class="studio" id="about">
+      <div class="studio-mark" aria-hidden="true">N<span>.</span></div>
+      <div class="studio-copy"><p class="eyebrow">A SMALL STUDIO WITH BIG WORLDS</p><h2>Made here.<br><span>Felt everywhere.</span></h2><p>NOX GAMES is an independent studio building atmospheric worlds with a point of view. Rooted in Kerala, made for anyone who loves a good story after dark.</p><a class="text-button" href="game.html">Meet our first game <span aria-hidden="true">↗</span></a></div>
+      <div class="studio-aside"><span>OUR NORTH STAR</span><p>Distinct places.<br>Unforgettable nights.</p><span class="aside-line"></span><span>KERALA, INDIA · EST. 2024</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="index.html">NOX<span>GAMES</span></a><p>Worlds after dark.</p><small>© 2026 NOX GAMES. ALL RIGHTS RESERVED.</small><a class="back-top" href="#home">Back to top ↑</a></footer>
+</body>
+</html>

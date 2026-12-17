@@ -1,89 +1,273 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090d">
-  <meta name="description" content="Enter the worlds of NOX GAMES, an independent studio crafting atmospheric games inspired by Kerala.">
-  <title>NOX GAMES — Worlds after dark</title>
-  <link rel="preload" as="image" href="images/village.jpg">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOX GAMES · Project Psyche</title>
+<meta name="description" content="NOX GAMES makes story-driven horror. Play Project Psyche, a psychological horror detective game with Malayalam voices and English subtitles, free in your browser.">
+<meta property="og:title" content="Project Psyche · NOX GAMES">
+<meta property="og:description" content="A psychological horror detective game. Chapters 1–4 out now. Play free in your browser.">
+<meta property="og:image" content="https://nihalanas79-web.github.io/nox-games-studio/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050304">
+<link rel="icon" href="game/index.icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050304;--panel:#0f0709;--line:#3a0d16;--red:#ff1f3d;--deep:#8a0016;--ink:#f6eff1;--mute:#bba8ad;--glow:0 0 18px rgba(255,31,61,.55)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Russo One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,42px);text-shadow:var(--glow)}
+a{color:var(--red)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:6px;border:2px solid var(--red);background:var(--red);color:#fff;font:600 17px Barlow,sans-serif;text-decoration:none;cursor:pointer;box-shadow:var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none}
+.btn:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="NOX GAMES home">NOX<span>GAMES</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="#home">Home</a><a href="#games">Games</a><a href="#about">Studio</a>
-    </nav>
-    <a class="header-cta" href="#games">Explore games <span aria-hidden="true">↗</span></a>
-  </header>
 
-  <main>
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-backdrop" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="eyebrow"><span class="eyebrow-mark"></span> Independent games · Made in Kerala</p>
-        <p class="hero-kicker">NOX GAMES ORIGINAL</p>
-        <h1 id="hero-title">The night<br>has a <span>story.</span></h1>
-        <p class="hero-copy">Step into a forgotten corner of Kerala. The forest is quiet, the village is waiting, and something stirs beyond the light.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="play.html">Play Kerala Horror Survival <span aria-hidden="true">↗</span></a>
-          <a class="button button-quiet" href="game.html">Discover the game <span aria-hidden="true">→</span></a>
+<style>
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);background:rgba(5,3,4,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:20px "Russo One",sans-serif;margin-right:auto}
+nav .brand img{width:54px;height:36px;object-fit:cover;border-radius:4px}
+nav a.l{color:var(--mute);text-decoration:none;font-weight:600;padding:10px 4px}
+nav a.l:hover{color:var(--ink)}
+@media(max-width:560px){nav a.l.opt{display:none}}
+</style>
+<nav>
+  <a class="brand" href="#top"><img src="img/nox.jpg" alt="">NOX GAMES</a>
+  <a class="l opt" href="#trailer">Trailer</a>
+  <a class="l opt" href="#games">Games</a>
+  <a class="l opt" href="#studio">Studio</a>
+  <a class="btn" href="#play" style="min-height:40px;padding:0 16px">Play</a>
+</nav>
+
+<style>
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;background:#000 url(img/psyche.jpg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,3,4,.96) 0%,rgba(5,3,4,.75) 42%,rgba(60,0,10,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 40%)}
+.hero .wrap{position:relative;width:100%}
+.hero .logo{width:min(260px,60vw);border-radius:8px;margin-bottom:22px;box-shadow:0 0 40px rgba(255,31,61,.35)}
+.hero h1{font-size:clamp(42px,7vw,84px);text-shadow:0 0 28px rgba(255,31,61,.7)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:560px;color:#e6d8db;margin:14px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips span{border:1px solid var(--deep);background:rgba(138,0,22,.25);padding:6px 12px;border-radius:99px;font-weight:600;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <img class="logo" src="img/nox.jpg" alt="NOX GAMES logo">
+    <h1>Project Psyche</h1>
+    <p>A psychological horror detective game. Detective Elias Vane is called to an empty house on a rainy night, and every clue pulls him deeper into St. Aldric's hospital and what happened there.</p>
+    <div class="chips"><span>Chapters 1–4 playable</span><span>Malayalam voices · English subtitles</span><span>Free in your browser</span></div>
+    <div class="acts"><a class="btn" href="#play">Play now</a><a class="btn ghost" href="#trailer">Watch the trailer</a></div>
+  </div>
+</header>
+
+<style>
+.tv{margin-top:22px;border:2px solid var(--red);border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 34px rgba(255,31,61,.35)}
+.tv video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+</style>
+<section class="band" id="trailer">
+  <div class="wrap">
+    <h2>Trailer</h2>
+    <div class="tv"><video controls preload="metadata" playsinline poster="img/poster.jpg" src="trailer.mp4"></video></div>
+  </div>
+</section>
+
+<style>
+.play{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px;margin-top:24px}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border:2px solid var(--red);border-radius:10px;overflow:hidden;box-shadow:0 0 34px rgba(255,31,61,.35)}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:16px;background:linear-gradient(rgba(0,0,0,.55),rgba(30,0,6,.8)),url(img/psyche.jpg) center/cover;color:var(--ink);border:0;width:100%;cursor:pointer;font:inherit}
+.start .ring{width:88px;height:88px;border-radius:50%;border:3px solid var(--red);display:grid;place-items:center;box-shadow:var(--glow);background:rgba(255,31,61,.15)}
+.start .ring::after{content:"";border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:8px}
+.start b{font:24px "Russo One",sans-serif}
+.start small{color:#ddc9cd;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;color:var(--mute);font-size:14px}
+.bar .btn{min-height:44px;padding:0 16px;font-size:15px}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.side h3{font-size:20px;margin-bottom:10px;color:var(--red)}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 20px}
+.keys dt kbd{display:inline-block;min-width:30px;text-align:center;padding:2px 8px;border:1px solid #5a1a25;border-bottom-width:3px;border-radius:5px;background:#1a0a0d;font:600 13px Barlow,sans-serif;color:var(--ink)}
+.keys dd{margin:0;color:#e2d4d7}
+.chs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chs li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:6px;background:#160a0d}
+.chs li i{font-style:normal;font:15px "Russo One",sans-serif;color:var(--red)}
+.chs li em{font-style:normal;font-size:13px;color:var(--mute)}
+.chs li.on em{color:#ff8a99}
+.chs li.off{opacity:.6}
+</style>
+<section class="band" id="play">
+  <div class="wrap">
+    <h2>Play Project Psyche</h2>
+    <div class="play">
+      <div>
+        <div class="screen" id="screen">
+          <button class="start" id="start" type="button">
+            <span class="ring" aria-hidden="true"></span>
+            <b>Start the game</b>
+            <small>About 55 MB loads the first time, so give it a minute. Headphones recommended.</small>
+          </button>
         </div>
-        <div class="hero-meta"><span class="live-dot"></span> BROWSER PROTOTYPE AVAILABLE <span class="meta-divider"></span> HORROR · SURVIVAL</div>
-      </div>
-      <a class="hero-scroll" href="#games"><span></span> Scroll to explore</a>
-      <span class="hero-index" aria-hidden="true">01 / 03</span>
-    </section>
-
-    <section class="library section-wrap" id="games" aria-labelledby="library-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">THE NOX COLLECTION</p><h2 id="library-title">Worlds worth<br><span>getting lost in.</span></h2></div>
-        <p class="section-intro">Find your next journey. One world is ready to enter; two more are taking shape.</p>
-      </div>
-      <div class="library-tools">
-        <label class="search-box"><span aria-hidden="true">⌕</span><input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games"><kbd>/</kbd></label>
-        <div class="filter-list" role="group" aria-label="Filter games by category">
-          <button class="filter active" type="button" data-category="all" aria-pressed="true">All <span>03</span></button>
-          <button class="filter" type="button" data-category="horror" aria-pressed="false">Horror</button>
-          <button class="filter" type="button" data-category="action" aria-pressed="false">Action</button>
-          <button class="filter" type="button" data-category="adventure" aria-pressed="false">Adventure</button>
-          <button class="filter" type="button" data-category="survival" aria-pressed="false">Survival</button>
+        <div class="bar">
+          <button class="btn ghost" id="fs" type="button" disabled>Full screen</button>
+          <a class="btn ghost" href="game/index.html" target="_blank" rel="noopener">Open in its own tab</a>
+          <span id="hint">Works best in Chrome on a computer. On phones and tablets, touch controls appear on screen.</span>
         </div>
       </div>
-      <p class="result-count" id="resultCount" aria-live="polite">Showing 3 games</p>
-      <div class="game-grid" id="gameGrid">
-        <article class="game-card" data-category="horror survival">
-          <a class="card-art art-village" href="game.html" aria-label="Discover Kerala Horror Survival"><span class="card-number">NOX / 001</span><span class="card-art-link">View game <span aria-hidden="true">↗</span></span></a>
-          <div class="card-details"><div><p class="card-category">HORROR <i>·</i> SURVIVAL</p><h3><a href="game.html">Kerala Horror Survival</a></h3></div><span class="status status-ready"><span></span> PLAYABLE PROTOTYPE</span></div>
-          <p class="card-description">A quiet village. A dark forest. Make it through the night.</p>
-          <a class="card-cta" href="play.html">Play now <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="game-card" data-category="adventure">
-          <a class="card-art art-forest" href="forest-unknown.html" aria-label="Discover Forest Unknown"><span class="card-number">NOX / 002</span><span class="card-art-link">View game <span aria-hidden="true">↗</span></span></a>
-          <div class="card-details"><div><p class="card-category">ADVENTURE</p><h3><a href="forest-unknown.html">Forest Unknown</a></h3></div><span class="status">IN DEVELOPMENT</span></div>
-          <p class="card-description">Follow the trail into a wilderness that keeps its own secrets.</p>
-          <a class="card-cta card-cta-muted" href="forest-unknown.html">Game details <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="game-card" data-category="action">
-          <a class="card-art art-shadow" href="project-shadow.html" aria-label="Discover Project Shadow"><span class="card-number">NOX / 003</span><span class="card-art-link">View game <span aria-hidden="true">↗</span></span></a>
-          <div class="card-details"><div><p class="card-category">ACTION</p><h3><a href="project-shadow.html">Project Shadow</a></h3></div><span class="status">IN DEVELOPMENT</span></div>
-          <p class="card-description">A new mission is taking shape in the dark.</p>
-          <a class="card-cta card-cta-muted" href="project-shadow.html">Game details <span aria-hidden="true">→</span></a>
-        </article>
+      <aside class="side">
+        <h3>Controls</h3>
+        <dl class="keys">
+          <dt><kbd>W A S D</kbd></dt><dd>Walk</dd>
+          <dt><kbd>Mouse</kbd></dt><dd>Look around (click the game, or drag)</dd>
+          <dt><kbd>Shift</kbd></dt><dd>Run</dd>
+          <dt><kbd>C</kbd></dt><dd>Crouch</dd>
+          <dt><kbd>E</kbd></dt><dd>Examine, open, talk</dd>
+          <dt><kbd>F</kbd></dt><dd>Flashlight</dd>
+          <dt><kbd>Tab</kbd></dt><dd>Case file</dd>
+          <dt><kbd>B</kbd></dt><dd>Evidence board</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Pause and settings</dd>
+        </dl>
+        <h3>Chapters</h3>
+        <ul class="chs" id="chs"></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:22px}
+.shots figure{flex:0 0 min(78%,520px);scroll-snap-align:start;margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.shots figcaption{padding:10px 14px;font-weight:600}
+.shots figcaption span{color:var(--mute);font-weight:500}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--red);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+</style>
+<section class="band" style="background:linear-gradient(#0b0507,var(--bg))">
+  <div class="wrap">
+    <div class="head"><h2>Inside the game</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><button type="button" id="next" aria-label="Next screenshot">›</button></div></div>
+    <div class="shots" id="shots" tabindex="0"></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;margin-top:22px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card:hover{border-color:var(--red);box-shadow:0 0 22px rgba(255,31,61,.25)}
+.card .cov{aspect-ratio:16/9;background:#1a080c center/cover no-repeat;display:grid;place-items:center;font:28px "Russo One",sans-serif;color:var(--deep)}
+.card .bd{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:22px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.card .meta span{padding:3px 9px;border-radius:99px;background:#22090e;color:#ffb3bd}
+.card p{margin:0;color:#ddcfd2;flex:1}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.card .row .btn{min-height:44px;padding:0 16px;font-size:15px}
+.del{background:transparent;border:1px solid #5a1a25;color:var(--mute);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer;font:500 15px Barlow,sans-serif}
+.empty{border:1px dashed #5a1a25;border-radius:10px;display:grid;place-items:center;text-align:center;padding:30px;color:var(--mute);min-height:220px}
+#status{color:var(--mute);font-size:14px;margin-top:10px;min-height:1.4em}
+</style>
+<section class="band" id="games">
+  <div class="wrap">
+    <div class="head"><h2>NOX library</h2></div>
+    <div class="grid" id="grid">
+      <article class="card">
+        <div class="cov" style="background-image:url(img/psyche.jpg)"></div>
+        <div class="bd">
+          <h3>Project Psyche</h3>
+          <div class="meta"><span>Psychological horror</span><span>In development · 4 of 6 chapters</span></div>
+          <p>A detective, a burned hospital ward and a program called PSY-7. Malayalam voice acting with English subtitles.</p>
+          <div class="row"><a class="btn" href="#play">Play in browser</a></div>
+        </div>
+      </article>
+      <div class="empty" id="empty">More NOX games will show up here as they are added.</div>
+    </div>
       </div>
-      <div class="no-results" id="noResults" hidden><p class="eyebrow">NOTHING IN THE DARK</p><h3>No games found.</h3><p>Try a different title or category.</p><button class="text-button" id="clearFilters" type="button">Clear search and filters <span aria-hidden="true">↗</span></button></div>
-    </section>
+</section>
 
-    <section class="studio" id="about">
-      <div class="studio-mark" aria-hidden="true">N<span>.</span></div>
-      <div class="studio-copy"><p class="eyebrow">A SMALL STUDIO WITH BIG WORLDS</p><h2>Made here.<br><span>Felt everywhere.</span></h2><p>NOX GAMES is an independent studio building atmospheric worlds with a point of view. Rooted in Kerala, made for anyone who loves a good story after dark.</p><a class="text-button" href="game.html">Meet our first game <span aria-hidden="true">↗</span></a></div>
-      <div class="studio-aside"><span>OUR NORTH STAR</span><p>Distinct places.<br>Unforgettable nights.</p><span class="aside-line"></span><span>KERALA, INDIA · EST. 2024</span></div>
-    </section>
-  </main>
+<style>
+#studio .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:20px}
+@media(max-width:760px){#studio .cols{grid-template-columns:minmax(0,1fr)}}
+#studio img{border-radius:10px;box-shadow:0 0 40px rgba(255,31,61,.25)}
+#studio p{color:#e2d4d7;font-size:17px;max-width:60ch}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+<section class="band" id="studio">
+  <div class="wrap">
+    <h2>The studio</h2>
+    <div class="cols">
+      <div>
+        <p>NOX GAMES is an independent studio making story-driven horror. Our current game, Project Psyche, is built in Godot and plays right here in the browser or on a phone.</p>
+        <p>New chapters arrive as they are finished. Chapters 5 and 6 of Project Psyche are next.</p>
+        <a class="btn" href="#play">Play Project Psyche</a>
+      </div>
+      <img src="img/nox.jpg" alt="NOX GAMES crown logo in red and silver">
+    </div>
+  </div>
+</section>
 
-  <footer class="site-footer"><a class="brand" href="index.html">NOX<span>GAMES</span></a><p>Worlds after dark.</p><small>© 2026 NOX GAMES. ALL RIGHTS RESERVED.</small><a class="back-top" href="#home">Back to top ↑</a></footer>
+<footer><span>© 2026 NOX GAMES</span><span>Made with Godot · <a href="studio.html">Studio upload</a></span></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// chapters
+const chapters = [["The Hollow House",1],["Ward C",1],["The Counting Woods",1],["PSY-7",1],["Central",0],["The Door at the End of the Hall",0]];
+$("chs").innerHTML = chapters.map(([t,on],i) => `<li class="${on?"on":"off"}"><i>${i+1}</i><span>${t}</span><em>${on?"Playable":"Coming soon"}</em></li>`).join("");
+
+// screenshots
+const shots = [["hollow-house","The living room","Chapter 1"],["ghost","Something in the hall","Chapter 1"],["ward-c","Reception, Ward C","Chapter 2"],["halloran-office","Dr. Halloran's office","Chapter 2"],["fire-door","Pell at the fire door","Chapter 3"],["session-41","Session Room 41","Chapter 4"]];
+$("shots").innerHTML = shots.map(([f,t,c]) => `<figure><img src="img/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t} <span>· ${c}</span></figcaption></figure>`).join("");
+const step = d => { const s=$("shots"); s.scrollBy({left:d*s.firstElementChild.offsetWidth*1.02,behavior:"smooth"}); };
+$("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
+$("shots").addEventListener("keydown", e => { if(e.key==="ArrowLeft") step(-1); if(e.key==="ArrowRight") step(1); });
+
+// game
+let frame = null;
+$("start").onclick = () => {
+  frame = document.createElement("iframe");
+  frame.src = "game/index.html";
+  frame.title = "Project Psyche";
+  frame.allow = "fullscreen; autoplay; gamepad";
+  frame.setAttribute("allowfullscreen", "");
+  $("start").replaceWith(frame);
+  frame.focus();
+  $("fs").disabled = false;
+};
+$("fs").onclick = async () => {
+  try { await (frame || $("screen")).requestFullscreen(); }
+  catch { $("hint").textContent = "Full screen is blocked here. Use the full screen option in the game's pause menu instead."; }
+};
+
+// library: extra games come from games.json in this folder
+const grid = $("grid"), empty = $("empty");
+fetch("games.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : []).then(list => {
+  if (!Array.isArray(list)) return;
+  empty.hidden = list.length > 0;
+  for (const g of list) {
+    const el = document.createElement("article");
+    el.className = "card";
+    const cover = typeof g.cover === "string" && /^[\w\-./]+$/.test(g.cover) && !g.cover.includes("..") ? `style="background-image:url('${g.cover}')"` : "";
+    const link = typeof g.link === "string" && g.link.startsWith("https://") ? g.link : "";
+    el.innerHTML = `<div class="cov" ${cover}>${cover ? "" : "NOX"}</div><div class="bd"><h3>${esc(g.title)}</h3>
+      <div class="meta">${g.genre ? `<span>${esc(g.genre)}</span>` : ""}${g.status ? `<span>${esc(g.status)}</span>` : ""}</div>
+      <p>${esc(g.desc)}</p><div class="row">${g.play && g.id ? `<a class="btn" href="play.html?g=${encodeURIComponent(g.id)}">Play in browser</a>` : link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Get the game</a>` : `<span class="btn ghost" aria-disabled="true">Coming soon</span>`}</div></div>`;
+    grid.insertBefore(el, empty);
+  }
+}).catch(() => {});
+}
+</script>
 </body>
 </html>

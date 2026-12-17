@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOX Studio · Upload games</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="game/index.icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050304;--panel:#0f0709;--line:#3a0d16;--red:#ff1f3d;--deep:#8a0016;--ink:#f6eff1;--mute:#bba8ad;--glow:0 0 18px rgba(255,31,61,.55)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2{font-family:"Russo One",Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px);text-shadow:var(--glow)}
+h2{font-size:22px;color:var(--red);margin-bottom:12px}
+a{color:var(--red)}
+nav{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav a.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:20px "Russo One",sans-serif;margin-right:auto}
+nav img{width:54px;height:36px;object-fit:cover;border-radius:4px}
+main{max-width:920px;margin:0 auto;padding:28px 16px 60px;display:grid;gap:22px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+small,.mute{color:var(--mute);font-weight:400;font-size:14px}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:#070304;border:1px solid #5a1a25;border-radius:6px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box-shadow:var(--glow)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--red);background:var(--red);color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer;text-decoration:none;box-shadow:var(--glow)}
+.btn.ghost{background:transparent;box-shadow:none;color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs label{display:flex;align-items:center;gap:8px;font-weight:600;border:1px solid #5a1a25;border-radius:6px;padding:10px 14px;cursor:pointer;min-height:46px}
+.tabs input{width:auto;min-height:0}
+.tabs label:has(input:checked){border-color:var(--red);background:rgba(255,31,61,.12)}
+.drop{border:2px dashed #5a1a25;border-radius:10px;padding:18px;text-align:center;display:grid;gap:10px}
+.drop.on{border-color:var(--red);background:rgba(255,31,61,.08)}
+.pick{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pick label{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border:1px solid var(--red);border-radius:6px;cursor:pointer}
+.pick input{display:none}
+#filesum{font-size:14px;color:#ffc2ca;overflow-wrap:anywhere}
+.bar{height:10px;background:#1c0a0e;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--red);box-shadow:var(--glow)}
+#log{font-size:14px;color:var(--mute);margin-top:8px;min-height:1.4em}
+.err{color:#ff9aa7}
+.ok{color:#8ff0b0}
+ul.games{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.games li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;background:#160a0d;border-radius:8px;padding:10px}
+ul.games .cv{width:96px;aspect-ratio:16/9;border-radius:6px;background:#22090e center/cover}
+ul.games b{display:block}
+ul.games button{background:transparent;border:1px solid #5a1a25;color:var(--mute);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer;font:500 15px Barlow,sans-serif}
+ol{margin:8px 0 0;padding-left:22px}
+ol li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="./"><img src="img/nox.jpg" alt="">NOX Studio</a><a class="btn ghost" href="./" style="min-height:40px">View site</a></nav>
+<main>
+  <div>
+    <h1>Upload games</h1>
+    <p class="mute">Games you add here appear in the NOX library for everyone. Only people with your studio key can upload.</p>
+  </div>
+
+  <section class="box" id="login">
+    <h2>Studio key</h2>
+    <p class="mute" style="margin-top:0">Uploads are saved into your GitHub repo <b>nihalanas79-web/nox-games-studio</b>, so the site needs a GitHub key once. It stays on this device only.</p>
+    <details>
+      <summary style="cursor:pointer;font-weight:600">How to make the key (2 minutes, once)</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> while signed in.</li>
+        <li>Name it "NOX Studio" and pick an expiry (for example 1 year).</li>
+        <li>Under <b>Repository access</b> choose <b>Only select repositories</b> and pick <b>nox-games-studio</b>.</li>
+        <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
+        <li>Press <b>Generate token</b>, copy it and paste it below.</li>
+      </ol>
+    </details>
+    <form id="kform" class="grid" style="margin-top:14px">
+      <label class="full">GitHub key<input id="key" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <div class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">Sign in</button><span id="kmsg" class="mute"></span></div>
+    </form>
+  </section>
+
+  <section class="box" id="upload" hidden>
+    <h2>Add a game</h2>
+    <form id="gform" class="grid">
+      <label>Game title<input id="title" required maxlength="80"></label>
+      <label>Genre<input id="genre" maxlength="40" placeholder="Horror, racing, puzzle…"></label>
+      <label>Status<select id="status"><option>Released</option><option>In development</option><option>Demo</option><option>Coming soon</option></select></label>
+      <label>Cover picture<input id="cover" type="file" accept="image/jpeg,image/png,image/webp"><small>16:9 looks best (for example 1280×720).</small></label>
+      <label class="full">Short description<textarea id="desc" maxlength="500"></textarea></label>
+      <div class="full tabs" role="radiogroup" aria-label="How players get the game">
+        <label><input type="radio" name="kind" value="web" checked> Playable on the site</label>
+        <label><input type="radio" name="kind" value="link"> Link only (itch.io, Play Store…)</label>
+        <label><input type="radio" name="kind" value="none"> Coming soon (no game yet)</label>
+      </div>
+      <div class="full drop" id="drop">
+        <b>Web build of the game</b>
+        <span class="mute">In Godot use Project → Export → Web, then upload the .zip, or pick the exported files or folder. Works for any HTML5 game with an index.html.</span>
+        <div class="pick">
+          <label>Choose .zip<input id="fzip" type="file" accept=".zip,application/zip"></label>
+          <label>Choose files<input id="ffiles" type="file" multiple></label>
+          <label>Choose folder<input id="fdir" type="file" webkitdirectory multiple></label>
+        </div>
+        <div id="filesum"></div>
+      </div>
+      <label class="full" id="linkrow" hidden>Play or download link<input id="link" type="url" placeholder="https://…"></label>
+      <div class="full">
+        <button class="btn" type="submit" id="save">Upload game</button>
+        <div class="bar"><i id="prog"></i></div>
+        <div id="log" role="status"></div>
+      </div>
+    </form>
+  </section>
+
+  <section class="box" id="mine" hidden>
+    <h2>Games in the library</h2>
+    <ul class="games" id="list"><li class="mute">Loading…</li></ul>
+    <p style="margin-bottom:0"><button class="btn ghost" type="button" id="logout">Sign out on this device</button></p>
+  </section>
+</main>
+
+<script src="lib/jszip.min.js"></script>
+<script>
+{
+const OWNER = "nihalanas79-web", REPO = "nox-games-studio", BRANCH = "main", API = "https://api.github.com";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let token = ""; try { token = localStorage.getItem("nox_key") || ""; } catch {}
+let build = [];   // [{path, blob}]
+
+async function gh(path, opt = {}) {
+  const r = await fetch(API + path, { ...opt, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", ...(opt.body ? {"Content-Type": "application/json"} : {}) } });
+  if (!r.ok) { const e = new Error((await r.json().catch(() => ({}))).message || r.statusText); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+const b64 = blob => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result).split(",")[1] || ""); f.onerror = rej; f.readAsDataURL(blob); });
+const fromB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const slugify = s => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "game";
+const fmt = n => n > 1e6 ? (n/1e6).toFixed(1) + " MB" : Math.ceil(n/1e3) + " KB";
+
+async function readLibrary() {
+  try {
+    const f = await gh(`/repos/${OWNER}/${REPO}/contents/games.json?ref=${BRANCH}`);
+    const list = JSON.parse(fromB64(f.content)); return Array.isArray(list) ? list : [];
+  } catch (e) { if (e.status === 404) return []; throw e; }
+}
+
+async function signIn() {
+  $("kmsg").textContent = "Checking…";
+  try {
+    const repo = await gh(`/repos/${OWNER}/${REPO}`);
+    if (!repo.permissions?.push) throw new Error("This key can't write to nox-games-studio. Check step 3 and 4.");
+    try { localStorage.setItem("nox_key", token); } catch {}
+    $("login").hidden = true; $("upload").hidden = false; $("mine").hidden = false;
+    showList();
+  } catch (e) {
+    $("kmsg").innerHTML = `<span class="err">${esc(e.status === 401 ? "That key didn't work. Copy it again from GitHub." : e.message)}</span>`;
+  }
+}
+$("kform").addEventListener("submit", e => { e.preventDefault(); token = $("key").value.trim(); if (token) signIn(); });
+$("logout").onclick = () => { try { localStorage.removeItem("nox_key"); } catch {} location.reload(); };
+
+async function showList() {
+  const ul = $("list");
+  try {
+    const list = await readLibrary();
+    ul.innerHTML = list.length ? list.map((g, i) => `<li><div class="cv" style="${g.cover ? `background-image:url('${esc(g.cover)}')` : ""}"></div>
+      <div><b>${esc(g.title)}</b><span class="mute">${esc([g.genre, g.status, g.play ? "playable on the site" : g.link ? "link" : ""].filter(Boolean).join(" · "))}</span></div>
+      <button type="button" data-i="${i}">Remove</button></li>`).join("") : `<li class="mute">No uploaded games yet. Project Psyche is always shown on the site.</li>`;
+  } catch (e) { ul.innerHTML = `<li class="err">Couldn't load the list: ${esc(e.message)}</li>`; }
+}
+
+// choose how players get the game
+const kind = () => document.querySelector('input[name=kind]:checked').value;
+document.querySelectorAll('input[name=kind]').forEach(r => r.onchange = () => { $("drop").hidden = kind() !== "web"; $("linkrow").hidden = kind() !== "link"; });
+
+// reading the build
+function strip(files) {   // drop a shared top folder so index.html sits at the root
+  const parts = files.map(f => f.path.split("/"));
+  while (parts.length && parts.every(p => p.length > 1 && p[0] === parts[0][0])) parts.forEach(p => p.shift());
+  return files.map((f, i) => ({ path: parts[i].join("/"), blob: f.blob }));
+}
+function summarize() {
+  const total = build.reduce((a, f) => a + f.blob.size, 0);
+  const html = build.filter(f => /\.html?$/i.test(f.path) && !f.path.includes("/"));
+  const entry = build.find(f => f.path.toLowerCase() === "index.html") || html[0];
+  $("filesum").innerHTML = build.length ? `${build.length} files · ${fmt(total)} · ${entry ? "starts with " + esc(entry.path) : '<span class="err">no .html page found at the top</span>'}` : "";
+  const big = build.find(f => f.blob.size > 95e6);
+  if (big) $("filesum").innerHTML += `<br><span class="err">${esc(big.path)} is over 95 MB, which GitHub can't store. Use a link instead.</span>`;
+}
+async function useZip(file) {
+  $("filesum").textContent = "Opening zip…";
+  try {
+    const zip = await JSZip.loadAsync(file); const out = [];
+    for (const [p, z] of Object.entries(zip.files)) if (!z.dir && !/(^|\/)(__MACOSX|\.DS_Store)/.test(p)) out.push({ path: p, blob: await z.async("blob") });
+    build = strip(out); summarize();
+  } catch { $("filesum").innerHTML = '<span class="err">That zip could not be opened.</span>'; }
+}
+$("fzip").onchange = e => e.target.files[0] && useZip(e.target.files[0]);
+$("ffiles").onchange = e => { const fs = [...e.target.files]; if (fs.length === 1 && /\.zip$/i.test(fs[0].name)) return useZip(fs[0]); build = fs.map(f => ({ path: f.name, blob: f })); summarize(); };
+$("fdir").onchange = e => { build = strip([...e.target.files].map(f => ({ path: f.webkitRelativePath || f.name, blob: f }))); summarize(); };
+const drop = $("drop");
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("on"); };
+drop.ondragleave = () => drop.classList.remove("on");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("on"); const fs = [...e.dataTransfer.files]; if (fs.length === 1 && /\.zip$/i.test(fs[0].name)) useZip(fs[0]); else { build = fs.map(f => ({ path: f.name, blob: f })); summarize(); } };
+
+// one commit with everything
+async function commit(message, entries, onStep) {
+  const ref = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
+  const head = await gh(`/repos/${OWNER}/${REPO}/git/commits/${ref.object.sha}`);
+  const tree = [];
+  for (let i = 0; i < entries.length; i++) {
+    const en = entries[i];
+    if (en.blob) {
+      onStep?.(i, en);
+      const b = await gh(`/repos/${OWNER}/${REPO}/git/blobs`, { method: "POST", body: JSON.stringify({ content: await b64(en.blob), encoding: "base64" }) });
+      tree.push({ path: en.path, mode: "100644", type: "blob", sha: b.sha });
+    } else if (en.text !== undefined) tree.push({ path: en.path, mode: "100644", type: "blob", content: en.text });
+    else tree.push({ path: en.path, mode: "100644", type: "blob", sha: null });
+  }
+  const t = await gh(`/repos/${OWNER}/${REPO}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
+  const c = await gh(`/repos/${OWNER}/${REPO}/git/commits`, { method: "POST", body: JSON.stringify({ message, tree: t.sha, parents: [ref.object.sha] }) });
+  await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`, { method: "PATCH", body: JSON.stringify({ sha: c.sha }) });
+}
+
+$("gform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const log = $("log"), prog = $("prog"), save = $("save");
+  const title = $("title").value.trim(), k = kind(), link = $("link").value.trim();
+  if (k === "link" && !link.startsWith("https://")) { log.innerHTML = '<span class="err">The link needs to start with https://</span>'; return; }
+  const entry = k === "web" ? (build.find(f => f.path.toLowerCase() === "index.html") || build.find(f => /\.html?$/i.test(f.path) && !f.path.includes("/"))) : null;
+  if (k === "web" && !entry) { log.innerHTML = '<span class="err">Choose the game\'s web build first (it needs an .html page).</span>'; return; }
+  if (k === "web" && build.some(f => f.blob.size > 95e6)) { log.innerHTML = '<span class="err">One file is over 95 MB. Use "Link only" for this game.</span>'; return; }
+  save.disabled = true; prog.style.width = "0%";
+  try {
+    log.textContent = "Reading the library…";
+    const list = await readLibrary();
+    let slug = slugify(title), n = 2; while (list.some(g => g.id === slug)) slug = slugify(title) + "-" + n++;
+    const dir = `games/${slug}`, entries = [];
+    const cf = $("cover").files[0];
+    const g = { id: slug, title, genre: $("genre").value.trim(), status: $("status").value, desc: $("desc").value.trim(), added: new Date().toISOString().slice(0, 10) };
+    if (cf) { const ext = (cf.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z]/g, ""); g.cover = `${dir}/cover.${ext}`; entries.push({ path: g.cover, blob: cf }); }
+    if (k === "web") { build.forEach(f => entries.push({ path: `${dir}/play/${f.path}`, blob: f.blob })); g.play = `${dir}/play/${entry.path}`; }
+    if (k === "link") g.link = link;
+    list.unshift(g);
+    entries.push({ path: "games.json", text: JSON.stringify(list, null, 2) + "\n" });
+    const total = entries.reduce((a, x) => a + (x.blob?.size || 0), 0) || 1; let done = 0, last = 0;
+    await commit(`Add game: ${title}`, entries, (i, en) => { done += last; last = en.blob.size; prog.style.width = Math.round(100 * done / total) + "%"; log.textContent = `Uploading ${en.path.split("/").pop()} (${fmt(en.blob.size)})…`; });
+    prog.style.width = "100%";
+    log.innerHTML = `<span class="ok">Uploaded! "${esc(title)}" will be on the site in about a minute.</span>`;
+    $("gform").reset(); build = []; summarize(); $("drop").hidden = false; $("linkrow").hidden = true;
+    showList();
+  } catch (err) {
+    log.innerHTML = `<span class="err">Upload failed: ${esc(err.status === 401 || err.status === 403 ? "the key was refused. It may have expired; sign out and add a new one." : err.message)}</span>`;
+  }
+  save.disabled = false;
+});
+
+$("list").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to remove"; return; }
+  b.disabled = true; b.textContent = "Removing…";
+  try {
+    const list = await readLibrary(); const g = list[+b.dataset.i]; if (!g) return showList();
+    const entries = [];
+    if (g.id) {
+      const ref = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
+      const tree = await gh(`/repos/${OWNER}/${REPO}/git/trees/${ref.object.sha}?recursive=1`);
+      tree.tree.filter(x => x.type === "blob" && x.path.startsWith(`games/${g.id}/`)).forEach(x => entries.push({ path: x.path }));
+    }
+    list.splice(+b.dataset.i, 1);
+    entries.push({ path: "games.json", text: JSON.stringify(list, null, 2) + "\n" });
+    await commit(`Remove game: ${g.title}`, entries);
+    showList();
+  } catch (err) { b.textContent = "Couldn't remove"; }
+});
+
+if (token) { $("key").value = ""; signIn(); }
+}
+</script>
+</body>
+</html>
