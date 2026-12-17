@@ -50,6 +50,7 @@ p.desc{max-width:70ch;color:#e2d4d7;font-size:17px}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const id = new URLSearchParams(location.search).get("g") || "";
+if (!id) location.replace("./#play");
 const safe = p => typeof p === "string" && /^games\/[\w\-./]+$/.test(p) && !p.includes("..");
 fetch("games.json", {cache: "no-cache"}).then(r => r.json()).then(list => {
   const g = (Array.isArray(list) ? list : []).find(x => x.id === id);
